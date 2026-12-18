@@ -19,12 +19,12 @@ public class DatabaseConfiguration {
     String username;
     @Value("${spring.datasource.password}")
     String password;
-    @Value("${spring.datasource.driver}")
+    @Value("${spring.datasource.driver-class-name}")
     String driver;
 
 
 
-    @Bean
+    // @Bean desativado, usarei o hikari
     public DataSource dataSource(){
         DriverManagerDataSource ds = new DriverManagerDataSource();
         ds.setUrl(url);
