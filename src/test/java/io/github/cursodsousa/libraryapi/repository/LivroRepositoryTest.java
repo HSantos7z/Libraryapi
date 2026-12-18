@@ -9,6 +9,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -83,5 +84,33 @@ class LivroRepositoryTest {
         repository.deleteById(id);
     }
 
+    @Test
+    void buscarLivroTest(){
+        UUID id = UUID.fromString("87420ecf-ec7b-4d9e-a635-bef5df22586d");
+        Livro livro = repository.findById(id).orElse(null);
+        System.out.println("Livro: ");
+        System.out.println(livro.getTitulo());
 
+        System.out.println("Autor: ");
+        System.out.println(livro.getAutor().getNome());
+    }
+
+    @Test
+    void pesquisarPorTituloTest(){
+        List<Livro> lista = repository.findByTitulo("A mascara do além");
+        lista.forEach(System.out::println);
+    }
+
+    @Test
+    void pesquisarPorISBNTest(){
+        List<Livro> lista = repository.findByIsbn("90887-84874");
+        lista.forEach(System.out::println);
+    }
+
+    @Test
+    void pesquisarPorTituloEprecoTest() {
+        List<Livro> lista = repository
+                .findByTituloAndPreco("A casa do além", BigDecimal.valueOf(204.00));
+        lista.forEach(System.out::println);
+    }
 }
