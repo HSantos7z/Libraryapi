@@ -22,6 +22,7 @@ public class TransacaoService {
     @Autowired
     private LivroRepository livroRepository;
 
+    //Essa anotação abre uma transação para o método
     @Transactional
     public void atualizacaoSemAtualizar(){
         var livro = livroRepository
@@ -43,7 +44,7 @@ public class TransacaoService {
         Autor autor = new Autor();
         autor.setNome("Bárbara");
         autor.setNacionalidade("Brasileiro");
-        autor.setData_nascimento(LocalDate.of(1970, 01, 31));
+        autor.setDataNascimento(LocalDate.of(1970, 01, 31));
 
         autorRepository.save(autor);
 

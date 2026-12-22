@@ -10,7 +10,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "livro")
-@Data
+@Data // gera métodos comuns, como getters, setters e métodos de comparação e texto
 @ToString(exclude = "autor")
 public class Livro {
     @Id
@@ -27,6 +27,7 @@ public class Livro {
     @Column(name = "data_publicacao")
     private LocalDate dataPublicacao;
 
+    // Salva o genero como texto
     @Enumerated(EnumType.STRING)
     @Column(name = "genero", length = 30, nullable = false)
     private GeneroLivro genero;
@@ -34,6 +35,7 @@ public class Livro {
     @Column(name = "preco", precision = 18, scale = 2)
     private BigDecimal preco;
 
+    // Indica que vários livros podem ter um autor
     @ManyToOne(
 //            cascade = CascadeType.ALL
             fetch = FetchType.LAZY

@@ -29,7 +29,7 @@ public class AutorRepositoryTest {
         Autor autor = new Autor();
         autor.setNome("Maria");
         autor.setNacionalidade("Brasileira");
-        autor.setData_nascimento(LocalDate.of(1950, 01, 31));
+        autor.setDataNascimento(LocalDate.of(1950, 01, 31));
 
         var autorSalvo =  repository.save(autor);
         System.out.println("Autor Salvo: " + autorSalvo);
@@ -47,7 +47,7 @@ public class AutorRepositoryTest {
             System.out.println("Dados do autor: ");
             System.out.println(possivelAutor.get());
 
-            autorEncontrado.setData_nascimento(LocalDate.of(1960, 1, 30));
+            autorEncontrado.setDataNascimento(LocalDate.of(1960, 1, 30));
 
             repository.save(autorEncontrado);
         }
@@ -82,7 +82,7 @@ public class AutorRepositoryTest {
         Autor autor = new Autor();
         autor.setNome("Antonio");
         autor.setNacionalidade("Brasileira");
-        autor.setData_nascimento(LocalDate.of(1981, 01, 31));
+        autor.setDataNascimento(LocalDate.of(1981, 01, 31));
 
         Livro livro = new Livro();
         livro.setIsbn("90287-84874");

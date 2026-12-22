@@ -26,13 +26,13 @@ class LivroRepositoryTest {
     void salvarTest(){
         Livro livro = new Livro();
         livro.setIsbn("90887-84874");
-        livro.setPreco(BigDecimal.valueOf(100));
-        livro.setGenero(GeneroLivro.FICCAO);
-        livro.setTitulo("UFO");
+        livro.setPreco(BigDecimal.valueOf(150));
+        livro.setGenero(GeneroLivro.FANTASIA);
+        livro.setTitulo("A casinha mal assombrada");
         livro.setDataPublicacao(LocalDate.of(1980, 1, 2));
 
         Autor autor = autorRepository
-                .findById(UUID.fromString("5f4c94d4-84d7-423e-b33b-ff4be3950073"))
+                .findById(UUID.fromString("b22272f3-00e9-453f-93f9-4a17b61c2eb3"))
                 .orElse(null);
 
         livro.setAutor(autor);
@@ -52,7 +52,7 @@ class LivroRepositoryTest {
         Autor autor = new Autor();
         autor.setNome("José");
         autor.setNacionalidade("Brasileiro");
-        autor.setData_nascimento(LocalDate.of(1970, 01, 31));
+        autor.setDataNascimento(LocalDate.of(1970, 01, 31));
 
         livro.setAutor(autor);
 

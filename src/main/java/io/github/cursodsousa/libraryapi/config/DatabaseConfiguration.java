@@ -9,10 +9,14 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
 import javax.sql.DataSource;
 
+// Configura manualmente um banco de dados
+
 @Configuration
 public class DatabaseConfiguration {
 
 
+    // Lê as informações do application.yml usando a anotação @Value,
+    // como url, username e password do banco de dados
     @Value("${spring.datasource.url}")
     String url;
     @Value("${spring.datasource.username}")
@@ -22,8 +26,7 @@ public class DatabaseConfiguration {
     @Value("${spring.datasource.driver-class-name}")
     String driver;
 
-
-
+    //DataSource é uma alternativa simples de configuração de conexão
     // @Bean desativado, usarei o hikari
     public DataSource dataSource(){
         DriverManagerDataSource ds = new DriverManagerDataSource();
@@ -35,6 +38,8 @@ public class DatabaseConfiguration {
         return ds;
     }
 
+    // Hikari é um gerenciador de conexão, chamado de pool.
+    // Pool reutiliza conexões em vez de abrir uma nova para cada operação.
     @Bean
     public DataSource hikariDataSource(){
         HikariConfig config = new HikariConfig();
@@ -44,13 +49,12 @@ public class DatabaseConfiguration {
         config.setJdbcUrl(url);
 
         config.setMaximumPoolSize(10); // maximo de conexão
-        config.setMinimumIdle(1); // tamanho inicial
+        config.setMinimumIdle(1); // minimo de conexão
         config.setPoolName("library-db-pool");
         config.setMaxLifetime(600000); // em ms, 10min
         config.setConnectionTimeout(100000); // tempo para conseguir uma conexão
         config.setConnectionTestQuery("select 1"); // teste de banco
 
         return new HikariDataSource(config);
-
     }
 }
